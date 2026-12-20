@@ -1,0 +1,28 @@
+relationship 058a97cb-db1d-4208-b7c6-d6344d7d7f4c
+	crossFilteringBehavior: bothDirections
+	fromColumn: point_station_walk.point_id
+	toColumn: course_pointcloud_500m_road.point_id
+
+relationship fe8f45f9-a1fb-41a5-8609-faec5ad2a2e0
+	crossFilteringBehavior: bothDirections
+	fromColumn: viewing_time_by_point.section
+	toColumn: viewing_time_by_section.section
+
+relationship 4900206e-7c97-46df-9118-80709d98156b
+	crossFilteringBehavior: bothDirections
+	fromCardinality: many
+	toCardinality: many
+	fromColumn: transplant_region_points.region
+	toColumn: transplant_candidates.region
+
+relationship ee21e896-abf9-469f-8699-95d657e171ce
+	crossFilteringBehavior: bothDirections
+	fromCardinality: many
+	toCardinality: many
+	fromColumn: transplant_prefecture_points.prefecture
+	toColumn: transplant_prefecture_candidates.prefecture
+
+relationship 6437fb14-ef1b-4185-89c1-41c844d722e7
+	crossFilteringBehavior: bothDirections
+	fromColumn: point_station_walk.station_name
+	toColumn: stations_course.station_name

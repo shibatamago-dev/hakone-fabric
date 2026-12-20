@@ -1,0 +1,43 @@
+table stations_course
+	lineageTag: 6895c983-884c-467e-9975-9ca43ee01bfc
+	column station_name
+		dataType: string
+		lineageTag: 38059a63-7122-425d-a3f3-bf1f0027d7fc
+		summarizeBy: none
+		sourceColumn: station_name
+	column line
+		dataType: string
+		lineageTag: 3a4a245a-4eb5-4e67-8b85-7da97c362f01
+		summarizeBy: none
+		sourceColumn: line
+	column lat
+		dataType: double
+		lineageTag: 18a08062-82e9-4877-b920-8e308458bb70
+		summarizeBy: none
+		sourceColumn: lat
+		dataCategory: Latitude
+	column lon
+		dataType: double
+		lineageTag: f7f585d3-ab9c-4245-9d2b-25eabd1ce82a
+		summarizeBy: none
+		sourceColumn: lon
+		dataCategory: Longitude
+	column elevation_m
+		dataType: double
+		lineageTag: e97aa7e4-ec19-460a-a296-b6b6372d77f0
+		summarizeBy: none
+		sourceColumn: elevation_m
+	column nearest_section
+		dataType: int64
+		lineageTag: 020cc4ca-6e09-4f87-a8ec-2d3b3eb1fa25
+		summarizeBy: none
+		sourceColumn: nearest_section
+	partition stations_course = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(FolderPath & "\stations_course.csv"), [Delimiter = ",", Columns = 6, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"station_name", type text}, {"line", type text}, {"lat", type number}, {"lon", type number}, {"elevation_m", type number}, {"nearest_section", Int64.Type}})
+			in
+				Typed

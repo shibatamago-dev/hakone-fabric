@@ -1,0 +1,76 @@
+table viewing_time_by_section
+	lineageTag: e845aed1-1ab0-4240-84de-c1dba70489b6
+	column section
+		dataType: int64
+		lineageTag: 054ad756-aa33-4a98-ad63-15bdfe82a13a
+		summarizeBy: none
+		sourceColumn: section
+	column leg
+		dataType: string
+		lineageTag: 24898d57-bba6-489f-a51b-638707710b6e
+		summarizeBy: none
+		sourceColumn: leg
+	column from_to
+		dataType: string
+		lineageTag: 9f76db96-bc9a-46d5-bd48-2321f2c91347
+		summarizeBy: none
+		sourceColumn: from_to
+	column distance_km
+		dataType: double
+		lineageTag: 826996ee-d823-48e9-8fe8-8ab05370b1bf
+		summarizeBy: none
+		sourceColumn: distance_km
+	column leader_pass_time_range
+		dataType: string
+		lineageTag: f4db71c9-b75e-4a9f-ac56-e665437caa3e
+		summarizeBy: none
+		sourceColumn: leader_pass_time_range
+	column gap_5th_min_est_at_section_end
+		dataType: double
+		lineageTag: d69270a4-10c0-4e2d-a771-68562799a729
+		summarizeBy: none
+		sourceColumn: gap_5th_min_est_at_section_end
+	column gap_10th_min_est_at_section_end
+		dataType: double
+		lineageTag: 46376e31-adac-4226-b7fb-b7c3a7e00ffa
+		summarizeBy: none
+		sourceColumn: gap_10th_min_est_at_section_end
+	column gap_last_min_est_at_section_end
+		dataType: double
+		lineageTag: 5d33027a-9a39-4b58-9061-6aba45c18919
+		summarizeBy: none
+		sourceColumn: gap_last_min_est_at_section_end
+	column kuriage_threshold_min_at_end_relay
+		dataType: int64
+		lineageTag: aeb6c23c-b825-4abb-9c3c-5a6d24dc23b0
+		summarizeBy: none
+		sourceColumn: kuriage_threshold_min_at_end_relay
+	column kuriage_risk_est
+		dataType: string
+		lineageTag: c9efd970-ab64-4621-b6cd-2bfd66fbe1c5
+		summarizeBy: none
+		sourceColumn: kuriage_risk_est
+	column kuriage_102_actual
+		dataType: string
+		lineageTag: c50b2e90-8552-4703-9f27-5bd16e4d3e73
+		summarizeBy: none
+		sourceColumn: kuriage_102_actual
+	column stay_time_min_est_mid_section
+		dataType: double
+		lineageTag: 46a546be-9833-4e14-8838-5b8eb7c62f58
+		summarizeBy: none
+		sourceColumn: stay_time_min_est_mid_section
+	column section_speed_kmh_winner
+		dataType: double
+		lineageTag: 1f2a32e1-5710-4376-839d-899b32ee76af
+		summarizeBy: none
+		sourceColumn: section_speed_kmh_winner
+	partition viewing_time_by_section = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(FolderPath & "\viewing_time_by_section.csv"), [Delimiter = ",", Columns = 13, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"section", Int64.Type}, {"leg", type text}, {"from_to", type text}, {"distance_km", type number}, {"leader_pass_time_range", type text}, {"gap_5th_min_est_at_section_end", type number}, {"gap_10th_min_est_at_section_end", type number}, {"gap_last_min_est_at_section_end", type number}, {"kuriage_threshold_min_at_end_relay", Int64.Type}, {"kuriage_risk_est", type text}, {"kuriage_102_actual", type text}, {"stay_time_min_est_mid_section", type number}, {"section_speed_kmh_winner", type number}})
+			in
+				Typed

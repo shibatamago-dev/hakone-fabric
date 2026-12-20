@@ -1,0 +1,31 @@
+table train_time_estimates
+	lineageTag: 9b245b0c-0d48-44dd-9af7-bc4b8c661b30
+	column major_station
+		dataType: string
+		lineageTag: 3efd90f1-3069-4415-bdc6-f25fad5de888
+		summarizeBy: none
+		sourceColumn: major_station
+	column alighting_station
+		dataType: string
+		lineageTag: 385aa52f-44fb-4443-9227-b9e2fef52194
+		summarizeBy: none
+		sourceColumn: alighting_station
+	column minutes_estimate
+		dataType: int64
+		lineageTag: 58e29163-f68b-4a4a-a6e2-4aee6bcbf763
+		summarizeBy: none
+		sourceColumn: minutes_estimate
+	column basis
+		dataType: string
+		lineageTag: de39f13f-ec6e-4818-ba71-bbbdb3df8519
+		summarizeBy: none
+		sourceColumn: basis
+	partition train_time_estimates = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(FolderPath & "\train_time_estimates.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"major_station", type text}, {"alighting_station", type text}, {"minutes_estimate", Int64.Type}, {"basis", type text}})
+			in
+				Typed

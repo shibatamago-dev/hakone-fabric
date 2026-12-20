@@ -1,0 +1,71 @@
+table course_pointcloud_500m_road
+	lineageTag: 17bca05a-407e-438b-9ce5-1f487b531e00
+	column point_id
+		dataType: int64
+		lineageTag: 951965e8-2ff4-48db-8c41-b0a7a65b6e62
+		summarizeBy: none
+		sourceColumn: point_id
+	column section
+		dataType: int64
+		lineageTag: acdd1bdc-f5ea-409b-baef-89801d5bf22a
+		summarizeBy: none
+		sourceColumn: section
+	column checkpoint_from
+		dataType: string
+		lineageTag: ffd1671c-c1f0-4228-854b-f2f7306befcd
+		summarizeBy: none
+		sourceColumn: checkpoint_from
+	column checkpoint_to
+		dataType: string
+		lineageTag: 6045629a-2d7f-47ac-8f09-4b337117ea5d
+		summarizeBy: none
+		sourceColumn: checkpoint_to
+	column distance_from_start_m
+		dataType: int64
+		lineageTag: 7bbab194-bcc7-4c2a-9c50-70e210118eb9
+		summarizeBy: none
+		sourceColumn: distance_from_start_m
+	column leader_pass_time
+		dataType: dateTime
+		lineageTag: 400e0828-6074-4da4-8db6-9ff764573672
+		summarizeBy: none
+		sourceColumn: leader_pass_time
+	column lat
+		dataType: double
+		lineageTag: 083e1c23-9f60-4893-acc9-e050d7db3ec1
+		summarizeBy: none
+		sourceColumn: lat
+		dataCategory: Latitude
+	column lon
+		dataType: double
+		lineageTag: f1e93e12-d9b0-4178-93d2-c847f87d0a40
+		summarizeBy: none
+		sourceColumn: lon
+		dataCategory: Longitude
+	column elevation_m
+		dataType: double
+		lineageTag: 7823ed6a-975e-4473-8094-22bc8d10a651
+		summarizeBy: none
+		sourceColumn: elevation_m
+	column section_label = ```
+		'course_pointcloud_500m_road'[section] & "区"
+		```
+		dataType: string
+		lineageTag: 8cac1df7-afe0-47ad-af4f-25a4d3603df0
+		summarizeBy: none
+		sortByColumn: section
+	column pass_hour = ```
+		HOUR ( 'course_pointcloud_500m_road'[leader_pass_time] )
+		```
+		dataType: int64
+		lineageTag: de886321-5e7c-47dc-8a6f-a513c32f2eda
+		summarizeBy: none
+	partition course_pointcloud_500m_road = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(FolderPath & "\course_pointcloud_500m_road.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"point_id", Int64.Type}, {"section", Int64.Type}, {"checkpoint_from", type text}, {"checkpoint_to", type text}, {"distance_from_start_m", Int64.Type}, {"leader_pass_time", type datetime}, {"lat", type number}, {"lon", type number}, {"elevation_m", type number}})
+			in
+				Typed

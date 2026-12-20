@@ -1,0 +1,28 @@
+table stations_major
+	lineageTag: 75d83778-1079-403a-bbdb-8ad7fa0c4257
+	column station_name
+		dataType: string
+		lineageTag: 7280f9b5-41c8-4428-8bf4-6c9afc18ef94
+		summarizeBy: none
+		sourceColumn: station_name
+	column lat
+		dataType: double
+		lineageTag: 8688b90c-4d33-4d67-80d8-cfb59a369812
+		summarizeBy: none
+		sourceColumn: lat
+		dataCategory: Latitude
+	column lon
+		dataType: double
+		lineageTag: 2e5f40b8-9d10-48b4-bdca-36eaf308fdb1
+		summarizeBy: none
+		sourceColumn: lon
+		dataCategory: Longitude
+	partition stations_major = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(FolderPath & "\stations_major.csv"), [Delimiter = ",", Columns = 3, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"station_name", type text}, {"lat", type number}, {"lon", type number}})
+			in
+				Typed

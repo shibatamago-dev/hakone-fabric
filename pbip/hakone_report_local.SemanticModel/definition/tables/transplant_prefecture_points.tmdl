@@ -1,0 +1,59 @@
+table transplant_prefecture_points
+	lineageTag: b0807acb-3261-4ede-b83f-bcc4b5d586c3
+	column prefecture
+		dataType: string
+		sortByColumn: pref_order
+		lineageTag: 98cc5c6a-a185-4367-a5f0-10cab5bb6210
+		summarizeBy: none
+		sourceColumn: prefecture
+	column pref_order
+		dataType: int64
+		lineageTag: 121f4ec3-06f3-4240-b2c1-d64bd1659b9b
+		summarizeBy: none
+		sourceColumn: pref_order
+	column point_id
+		dataType: int64
+		lineageTag: 58955dfb-062d-4d28-ab75-4c05ae82688d
+		summarizeBy: none
+		sourceColumn: point_id
+	column section
+		dataType: int64
+		lineageTag: e8f8fa92-5c6f-4b42-aee0-85a41ce3c034
+		summarizeBy: none
+		sourceColumn: section
+	column distance_from_start_m
+		dataType: int64
+		lineageTag: f0145146-f56c-41a8-ba9c-5c2de25c4f87
+		summarizeBy: none
+		sourceColumn: distance_from_start_m
+	column lat
+		dataType: double
+		lineageTag: ef269719-dc02-4cf0-820b-8962f3ce1792
+		summarizeBy: none
+		sourceColumn: lat
+		dataCategory: Latitude
+	column lon
+		dataType: double
+		lineageTag: 7471fd49-9896-4830-9d04-affb27c66521
+		summarizeBy: none
+		sourceColumn: lon
+		dataCategory: Longitude
+	column elevation_original_m
+		dataType: double
+		lineageTag: 02b5d2ff-6a3e-4390-94ee-737aada720ea
+		summarizeBy: none
+		sourceColumn: elevation_original_m
+	column elevation_transplanted_m
+		dataType: double
+		lineageTag: d8239a54-a9af-4043-9d19-a07eb7dcebbe
+		summarizeBy: none
+		sourceColumn: elevation_transplanted_m
+	partition transplant_prefecture_points = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(FolderPath & "\transplant_prefecture_points.csv"), [Delimiter = ",", Columns = 9, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"prefecture", type text}, {"pref_order", Int64.Type}, {"point_id", Int64.Type}, {"section", Int64.Type}, {"distance_from_start_m", Int64.Type}, {"lat", type number}, {"lon", type number}, {"elevation_original_m", type number}, {"elevation_transplanted_m", type number}})
+			in
+				Typed

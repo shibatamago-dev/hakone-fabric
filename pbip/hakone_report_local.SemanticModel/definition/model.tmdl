@@ -1,0 +1,21 @@
+model Model
+	culture: ja-JP
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: ja-JP
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+ref table course_pointcloud_500m_road
+ref table point_station_walk
+ref table stations_major
+ref table stations_course
+ref table train_time_estimates
+ref table train_fare_estimates
+ref table spot_access_elevation_102
+ref table viewing_time_by_point
+ref table viewing_time_by_section
+ref table transplant_candidates
+ref table transplant_region_points
+ref table transplant_prefecture_candidates
+ref table transplant_prefecture_points

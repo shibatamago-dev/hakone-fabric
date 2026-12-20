@@ -1,0 +1,2 @@
+expression FolderPath = "C:\\hakone-local\\data" meta [IsParameterQuery = true, Type = "Text", IsParameterQueryRequired = true]
+	lineageTag: 6d5afbe6-5dab-44ed-bce5-eda5ed90a7d9

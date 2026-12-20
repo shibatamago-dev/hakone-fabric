@@ -1,0 +1,67 @@
+table transplant_prefecture_candidates
+	lineageTag: e08b7fd6-ab38-4d79-b6c3-932c638ff9fd
+	column prefecture
+		dataType: string
+		sortByColumn: pref_order
+		lineageTag: 2126b32f-1549-431f-9d25-fcb01c1f0458
+		summarizeBy: none
+		sourceColumn: prefecture
+	column pref_order
+		dataType: int64
+		lineageTag: b4adec5f-6f8d-456f-aef4-a53efa3d5128
+		summarizeBy: none
+		sourceColumn: pref_order
+	column start_lat
+		dataType: double
+		lineageTag: b44113e1-4e05-4a4f-b2d2-96472b4e25f5
+		summarizeBy: none
+		sourceColumn: start_lat
+	column start_lon
+		dataType: double
+		lineageTag: 5390663a-24e1-4d02-ba89-f1509c5ae220
+		summarizeBy: none
+		sourceColumn: start_lon
+	column start_place
+		dataType: string
+		lineageTag: db17718d-bbf2-4a2f-8926-aa1a7b5beac3
+		summarizeBy: none
+		sourceColumn: start_place
+	column turnaround_place
+		dataType: string
+		lineageTag: eab7efa3-9067-473f-b380-4ad330b12f59
+		summarizeBy: none
+		sourceColumn: turnaround_place
+	column rotation_deg
+		dataType: int64
+		lineageTag: f6ec2307-263b-4d94-8369-9c759ada6aeb
+		summarizeBy: none
+		sourceColumn: rotation_deg
+	column mae_m
+		dataType: double
+		lineageTag: 93b29546-3c21-41bd-ad63-b3cd7f43faf7
+		summarizeBy: none
+		sourceColumn: mae_m
+	column rmse_m
+		dataType: double
+		lineageTag: 84540029-ffc3-4302-94c8-5a83e9d69770
+		summarizeBy: none
+		sourceColumn: rmse_m
+	column sea_points
+		dataType: int64
+		lineageTag: 435d9de8-8552-4a4e-8785-d91f684f02a9
+		summarizeBy: none
+		sourceColumn: sea_points
+	column max_elevation_m
+		dataType: double
+		lineageTag: e0e16318-11f1-4bd9-a884-7287745e6ad2
+		summarizeBy: none
+		sourceColumn: max_elevation_m
+	partition transplant_prefecture_candidates = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(FolderPath & "\transplant_prefecture_candidates.csv"), [Delimiter = ",", Columns = 11, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"prefecture", type text}, {"pref_order", Int64.Type}, {"start_lat", type number}, {"start_lon", type number}, {"start_place", type text}, {"turnaround_place", type text}, {"rotation_deg", Int64.Type}, {"mae_m", type number}, {"rmse_m", type number}, {"sea_points", Int64.Type}, {"max_elevation_m", type number}})
+			in
+				Typed

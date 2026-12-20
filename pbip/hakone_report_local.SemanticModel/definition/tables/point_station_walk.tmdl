@@ -1,0 +1,58 @@
+table point_station_walk
+	lineageTag: 94e0aef5-fa69-4f05-a3a2-8d07953e46a3
+	measure '電車時間_分' = ```
+		LOOKUPVALUE ( train_time_estimates[minutes_estimate], train_time_estimates[major_station], SELECTEDVALUE ( stations_major[station_name] ), train_time_estimates[alighting_station], SELECTEDVALUE ( point_station_walk[station_name] ) )
+		```
+		lineageTag: e76a1a04-8f2e-4745-9743-e2b9c3f1e3ee
+	measure '運賃_円' = ```
+		LOOKUPVALUE ( train_fare_estimates[fare_yen_estimate], train_fare_estimates[major_station], SELECTEDVALUE ( stations_major[station_name] ), train_fare_estimates[alighting_station], SELECTEDVALUE ( point_station_walk[station_name] ) )
+		```
+		lineageTag: 38b0c3eb-8f3b-4fea-a275-a0571ad645d5
+	measure '合計時間_分' = ```
+		[電車時間_分] + SELECTEDVALUE ( point_station_walk[walk_minutes_estimate] )
+		```
+		lineageTag: 2366d387-f540-4947-b821-dd845535ed48
+	column point_id
+		dataType: int64
+		lineageTag: a7a2c1b2-c4bf-43a5-9a70-7b3b36ebb9fe
+		summarizeBy: none
+		sourceColumn: point_id
+	column station_name
+		dataType: string
+		lineageTag: e4febb1e-9d71-4367-9315-bf1c881c6dbe
+		summarizeBy: none
+		sourceColumn: station_name
+	column rank
+		dataType: int64
+		lineageTag: 00275f43-5e44-4241-963c-7d064360a543
+		summarizeBy: none
+		sourceColumn: rank
+	column straight_distance_m
+		dataType: int64
+		lineageTag: cea70689-3a14-41cf-85ba-c7ccfeca4c8d
+		summarizeBy: none
+		sourceColumn: straight_distance_m
+	column walk_distance_m_estimate
+		dataType: int64
+		lineageTag: 84b65eb2-ec7e-4522-a2e4-8f3b8768d31d
+		summarizeBy: none
+		sourceColumn: walk_distance_m_estimate
+	column walk_minutes_estimate
+		dataType: double
+		lineageTag: 5e770d60-f93e-4ad4-a894-62f72b00a9a0
+		summarizeBy: none
+		sourceColumn: walk_minutes_estimate
+	column elev_diff_m
+		dataType: int64
+		lineageTag: 7e82eef3-d138-42c0-90ba-bf3a32d5f33b
+		summarizeBy: none
+		sourceColumn: elev_diff_m
+	partition point_station_walk = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(FolderPath & "\point_station_walk.csv"), [Delimiter = ",", Columns = 7, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"point_id", Int64.Type}, {"station_name", type text}, {"rank", Int64.Type}, {"straight_distance_m", Int64.Type}, {"walk_distance_m_estimate", Int64.Type}, {"walk_minutes_estimate", type number}, {"elev_diff_m", Int64.Type}})
+			in
+				Typed

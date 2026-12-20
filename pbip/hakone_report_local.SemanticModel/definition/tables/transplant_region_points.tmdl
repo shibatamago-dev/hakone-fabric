@@ -1,0 +1,53 @@
+table transplant_region_points
+	lineageTag: 01725ca9-5a48-4b5c-9067-f48f0f7c5fee
+	column region
+		dataType: string
+		lineageTag: d576143e-f658-455a-a776-05e341535483
+		summarizeBy: none
+		sourceColumn: region
+	column point_id
+		dataType: int64
+		lineageTag: b899ccbf-9034-448c-b812-01bae1158ffe
+		summarizeBy: none
+		sourceColumn: point_id
+	column section
+		dataType: int64
+		lineageTag: 92f58abd-c8a5-4505-ae4b-84caa0d27c23
+		summarizeBy: none
+		sourceColumn: section
+	column distance_from_start_m
+		dataType: int64
+		lineageTag: d562250b-8eaa-4dc0-8d77-76db5ab90b11
+		summarizeBy: none
+		sourceColumn: distance_from_start_m
+	column lat
+		dataType: double
+		lineageTag: da655246-ee74-4d7d-aaf1-9c034e4d267a
+		summarizeBy: none
+		sourceColumn: lat
+		dataCategory: Latitude
+	column lon
+		dataType: double
+		lineageTag: f3142ea3-8a24-4c79-97f9-b6024c723848
+		summarizeBy: none
+		sourceColumn: lon
+		dataCategory: Longitude
+	column elevation_original_m
+		dataType: double
+		lineageTag: e8e33d2d-611d-4c2c-8777-fe717d4ca36f
+		summarizeBy: none
+		sourceColumn: elevation_original_m
+	column elevation_transplanted_m
+		dataType: double
+		lineageTag: e200b0b2-fccc-4226-8413-e47111c4bff8
+		summarizeBy: none
+		sourceColumn: elevation_transplanted_m
+	partition transplant_region_points = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(FolderPath & "\transplant_region_points.csv"), [Delimiter = ",", Columns = 8, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"region", type text}, {"point_id", Int64.Type}, {"section", Int64.Type}, {"distance_from_start_m", Int64.Type}, {"lat", type number}, {"lon", type number}, {"elevation_original_m", type number}, {"elevation_transplanted_m", type number}})
+			in
+				Typed

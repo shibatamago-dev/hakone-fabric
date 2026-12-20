@@ -1,0 +1,86 @@
+table transplant_candidates
+	lineageTag: 2508c0c3-dec6-4c29-9ab4-f59aae534fe7
+	column region
+		dataType: string
+		lineageTag: 2234c8e0-7cea-4d00-a092-d193d28c690d
+		summarizeBy: none
+		sourceColumn: region
+	column overall_rank
+		dataType: int64
+		lineageTag: 4992ccec-c858-4c7d-aa89-4d780613dc59
+		summarizeBy: none
+		sourceColumn: overall_rank
+	column is_region_best
+		dataType: int64
+		lineageTag: 953ccc69-9247-422a-8ac8-72d245314497
+		summarizeBy: none
+		sourceColumn: is_region_best
+	column start_lat
+		dataType: double
+		lineageTag: 8d6f5f0f-2c9f-48a4-a0f3-936df5b29695
+		summarizeBy: none
+		sourceColumn: start_lat
+	column start_lon
+		dataType: double
+		lineageTag: 6df7d99e-048b-4821-88b4-84acb3d8bc42
+		summarizeBy: none
+		sourceColumn: start_lon
+	column start_place
+		dataType: string
+		lineageTag: 7214c6a0-638e-4ae5-9396-00c014f47fde
+		summarizeBy: none
+		sourceColumn: start_place
+	column rotation_deg
+		dataType: int64
+		lineageTag: e826ffda-8982-4ce1-93f2-0147f7d3121a
+		summarizeBy: none
+		sourceColumn: rotation_deg
+	column mae_m
+		dataType: double
+		lineageTag: ffd0a22d-0180-4483-938b-ae16025371be
+		summarizeBy: none
+		sourceColumn: mae_m
+	column rmse_m
+		dataType: double
+		lineageTag: 560664e5-aaf7-490a-a16c-b70046bf6ea5
+		summarizeBy: none
+		sourceColumn: rmse_m
+	column sea_points
+		dataType: int64
+		lineageTag: c71f2236-f862-4f54-89fe-c7f4e9ea8cd2
+		summarizeBy: none
+		sourceColumn: sea_points
+	column score_mae_plus_sea_penalty
+		dataType: double
+		lineageTag: 23abd514-f769-4b3f-a72a-f60070398c5e
+		summarizeBy: none
+		sourceColumn: score_mae_plus_sea_penalty
+	column profile_correlation
+		dataType: double
+		lineageTag: e90bc97a-707f-4574-b6d3-df2365c0c91e
+		summarizeBy: none
+		sourceColumn: profile_correlation
+	column turnaround_lat
+		dataType: double
+		lineageTag: 3de169e1-ef86-4b95-ba6d-f550edd303ee
+		summarizeBy: none
+		sourceColumn: turnaround_lat
+	column turnaround_lon
+		dataType: double
+		lineageTag: 7189b010-aeb5-49bd-bd8b-92f7d63b3eb4
+		summarizeBy: none
+		sourceColumn: turnaround_lon
+	column turnaround_place
+		dataType: string
+		lineageTag: 569f4ec5-f144-496f-adfc-eeb346bef35b
+		summarizeBy: none
+		sourceColumn: turnaround_place
+	partition transplant_candidates = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(FolderPath & "\transplant_candidates.csv"), [Delimiter = ",", Columns = 15, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"region", type text}, {"overall_rank", Int64.Type}, {"is_region_best", Int64.Type}, {"start_lat", type number}, {"start_lon", type number}, {"start_place", type text}, {"rotation_deg", Int64.Type}, {"mae_m", type number}, {"rmse_m", type number}, {"sea_points", Int64.Type}, {"score_mae_plus_sea_penalty", type number}, {"profile_correlation", type number}, {"turnaround_lat", type number}, {"turnaround_lon", type number}, {"turnaround_place", type text}})
+			in
+				Typed

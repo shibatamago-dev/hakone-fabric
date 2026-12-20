@@ -1,0 +1,8 @@
+location,sections,spot_elevation_m,nearest_station,station_distance_m,station_elevation_m,station_elev_diff_m,nearest_bus_stop,bus_stop_distance_m,bus_stop_elevation_m,bus_elev_diff_m,closer_access,closer_distance_m,closer_elev_diff_m
+蒲田,1区,21.0,蒲田駅,150,18.0,3,蒲田駅(東口),0,21.0,0,bus,0,0
+権太坂,2区,65.0,保土ケ谷駅,2581,13.0,52,権太坂上,197,51.0,14,bus,197,14
+茅ヶ崎,3区/8区,20.0,茅ヶ崎駅,93,16.0,4,茅ヶ崎駅,41,20.0,0,bus,41,0
+二宮,4区/7区,26.0,二宮駅,0,26.0,0,二宮駅北口,46,27.0,-1,station,0,0
+宮ノ下,5区/6区,452.0,宮ノ下駅,0,452.0,0,宮ノ下,86,421.0,31,station,0,0
+横浜駅,9区,18.0,横浜駅,0,13.0,5,横浜駅改札口前,86,18.0,0,station,0,5
+新八ツ山橋,10区,16.0,大森駅,3974,18.0,-2,八ツ山橋,46,17.0,-1,bus,46,-1

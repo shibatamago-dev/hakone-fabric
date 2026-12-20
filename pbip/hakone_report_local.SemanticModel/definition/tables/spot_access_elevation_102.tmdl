@@ -1,0 +1,81 @@
+table spot_access_elevation_102
+	lineageTag: 88de2811-68c3-49fa-8f06-685abd44dce6
+	column location
+		dataType: string
+		lineageTag: e70d4106-1ac3-4191-96cc-349a521a2435
+		summarizeBy: none
+		sourceColumn: location
+	column sections
+		dataType: string
+		lineageTag: 4754e1e1-e158-40f9-b2be-dbc281b63990
+		summarizeBy: none
+		sourceColumn: sections
+	column spot_elevation_m
+		dataType: double
+		lineageTag: 14d79ee9-7e13-4e93-a36c-bfbb2eb5b662
+		summarizeBy: none
+		sourceColumn: spot_elevation_m
+	column nearest_station
+		dataType: string
+		lineageTag: 828f901b-4fcf-44f4-b482-67a295f607f4
+		summarizeBy: none
+		sourceColumn: nearest_station
+	column station_distance_m
+		dataType: int64
+		lineageTag: b589d857-bee7-41e8-b50e-7f1c706ebd86
+		summarizeBy: none
+		sourceColumn: station_distance_m
+	column station_elevation_m
+		dataType: double
+		lineageTag: f914d7fc-3a76-41ea-a30b-b0752d944796
+		summarizeBy: none
+		sourceColumn: station_elevation_m
+	column station_elev_diff_m
+		dataType: int64
+		lineageTag: dac9ab0f-82c5-4f6d-a2e8-f3aacb16be72
+		summarizeBy: none
+		sourceColumn: station_elev_diff_m
+	column nearest_bus_stop
+		dataType: string
+		lineageTag: 437603a1-2dd2-404d-a364-3e65c0555d94
+		summarizeBy: none
+		sourceColumn: nearest_bus_stop
+	column bus_stop_distance_m
+		dataType: int64
+		lineageTag: f4d98bb2-2cec-41cf-aeb2-22201e1200be
+		summarizeBy: none
+		sourceColumn: bus_stop_distance_m
+	column bus_stop_elevation_m
+		dataType: double
+		lineageTag: 7f21e9df-dfd0-486e-abff-39963d52ae30
+		summarizeBy: none
+		sourceColumn: bus_stop_elevation_m
+	column bus_elev_diff_m
+		dataType: int64
+		lineageTag: b275f204-a904-4fd7-966e-7909ff559819
+		summarizeBy: none
+		sourceColumn: bus_elev_diff_m
+	column closer_access
+		dataType: string
+		lineageTag: ef372c7b-a60d-4062-a7c7-f2ec2d12d90a
+		summarizeBy: none
+		sourceColumn: closer_access
+	column closer_distance_m
+		dataType: int64
+		lineageTag: e87885fc-576d-47a6-9da7-22a398fd626f
+		summarizeBy: none
+		sourceColumn: closer_distance_m
+	column closer_elev_diff_m
+		dataType: int64
+		lineageTag: d73a71d2-81b4-4a67-a92c-a22a8c06b4bc
+		summarizeBy: none
+		sourceColumn: closer_elev_diff_m
+	partition spot_access_elevation_102 = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(FolderPath & "\spot_access_elevation_102.csv"), [Delimiter = ",", Columns = 14, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"location", type text}, {"sections", type text}, {"spot_elevation_m", type number}, {"nearest_station", type text}, {"station_distance_m", Int64.Type}, {"station_elevation_m", type number}, {"station_elev_diff_m", Int64.Type}, {"nearest_bus_stop", type text}, {"bus_stop_distance_m", Int64.Type}, {"bus_stop_elevation_m", type number}, {"bus_elev_diff_m", Int64.Type}, {"closer_access", type text}, {"closer_distance_m", Int64.Type}, {"closer_elev_diff_m", Int64.Type}})
+			in
+				Typed

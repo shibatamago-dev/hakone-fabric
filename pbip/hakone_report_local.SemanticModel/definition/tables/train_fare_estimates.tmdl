@@ -1,0 +1,31 @@
+table train_fare_estimates
+	lineageTag: 9772e891-6d81-43c9-bbd0-117074b981a3
+	column major_station
+		dataType: string
+		lineageTag: 920ab51e-5474-47cf-8514-4359fcaf3a81
+		summarizeBy: none
+		sourceColumn: major_station
+	column alighting_station
+		dataType: string
+		lineageTag: c078cc1a-3dc9-4acb-8df7-c239dd8d52fc
+		summarizeBy: none
+		sourceColumn: alighting_station
+	column fare_yen_estimate
+		dataType: int64
+		lineageTag: 5b8d864f-2ac2-438d-818c-d38fa0bf71cf
+		summarizeBy: none
+		sourceColumn: fare_yen_estimate
+	column basis
+		dataType: string
+		lineageTag: 3a8d55ab-cf98-4f45-9660-42b98004d543
+		summarizeBy: none
+		sourceColumn: basis
+	partition train_fare_estimates = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(FolderPath & "\train_fare_estimates.csv"), [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"major_station", type text}, {"alighting_station", type text}, {"fare_yen_estimate", Int64.Type}, {"basis", type text}})
+			in
+				Typed

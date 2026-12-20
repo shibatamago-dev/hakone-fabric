@@ -1,0 +1,61 @@
+table viewing_time_by_point
+	lineageTag: 258cec76-0033-4222-86ab-d62cb63ae462
+	column point_id
+		dataType: int64
+		lineageTag: daa9e7a0-171a-4f87-aa89-84a68b3a397d
+		summarizeBy: none
+		sourceColumn: point_id
+	column section
+		dataType: int64
+		lineageTag: 9138c83c-ca87-4a28-8095-4eb9fee90cc0
+		summarizeBy: none
+		sourceColumn: section
+	column leg
+		dataType: string
+		lineageTag: a1eea285-59eb-4510-b765-3eca475e3869
+		summarizeBy: none
+		sourceColumn: leg
+	column distance_from_start_m
+		dataType: int64
+		lineageTag: 32cdffc2-ee44-4e5e-90d6-efe064c1c961
+		summarizeBy: none
+		sourceColumn: distance_from_start_m
+	column leader_pass_time
+		dataType: dateTime
+		lineageTag: 0fc3f93d-0f90-4ba4-b69b-7f8126a6dbb5
+		summarizeBy: none
+		sourceColumn: leader_pass_time
+	column sight_distance_m_est
+		dataType: int64
+		lineageTag: 74f28b8a-ff01-4e63-8da3-f5f416fa8f20
+		summarizeBy: none
+		sourceColumn: sight_distance_m_est
+	column section_speed_kmh
+		dataType: double
+		lineageTag: df545efc-9706-4c29-8c83-2517e25f383c
+		summarizeBy: none
+		sourceColumn: section_speed_kmh
+	column visible_seconds_est
+		dataType: double
+		lineageTag: 0c040bf9-a0b6-456e-a23e-024ac8fcecb6
+		summarizeBy: none
+		sourceColumn: visible_seconds_est
+	column gap_last_min_est
+		dataType: double
+		lineageTag: 6b51db1f-233d-4e34-9de8-787a71d55c0d
+		summarizeBy: none
+		sourceColumn: gap_last_min_est
+	column stay_time_min_est
+		dataType: double
+		lineageTag: fb11b86a-7320-4e0f-9067-c3e16e91420e
+		summarizeBy: none
+		sourceColumn: stay_time_min_est
+	partition viewing_time_by_point = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(FolderPath & "\viewing_time_by_point.csv"), [Delimiter = ",", Columns = 10, Encoding = 65001, QuoteStyle = QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"point_id", Int64.Type}, {"section", Int64.Type}, {"leg", type text}, {"distance_from_start_m", Int64.Type}, {"leader_pass_time", type datetime}, {"sight_distance_m_est", Int64.Type}, {"section_speed_kmh", type number}, {"visible_seconds_est", type number}, {"gap_last_min_est", type number}, {"stay_time_min_est", type number}})
+			in
+				Typed
